@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first branch covers the isolated diagonal as well as the other diagonal entries. The next branch covers both placements of the isolated coordinate in an off-diagonal pair.",
+      "clause": "critical-reflection",
+      "conclusion": "The Lean entry rule gives minus one third on the diagonal, zero across the isolated coordinate off the diagonal, and two thirds elsewhere.",
+      "definitions": "Equations Fifteen and Sixteen give the complementary three-by-three block as twice the projection onto the uniform vector minus the identity, with the scalar in the isolated coordinate.",
+      "dependencies": "The cyclic shift and the reflection in Equations Fifteen and Sixteen determine the entries directly. All entries are real, and each matrix is symmetric.",
+      "hypotheses": "The same real uniform vector is used in each complementary block after cyclic reindexing. The isolated scalar equals minus one third.",
+      "nonvacuity": "The four cyclic placements give four explicitly specified matrices. Each complementary block acts as the identity on its uniform line.",
+      "quantifiers": "The dimension and parameter are fixed. The Kraus label and the two entry indices each range over four coordinates.",
+      "scope_and_credit": "This is the uniform reflection family of Haagerup, Musat, and Ruskai at the four-dimensional critical value selected in the factorizability question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The GNS quotient handles a trace with a null space. Its von Neumann closure allows infinite dimension. Conversely, the finitely generated algebra inside any original witness fits the type universe of the target.",
+      "clause": "auxiliary-trace",
+      "conclusion": "The left representation generates a von Neumann algebra with a normal trace given by the cyclic vector. The commuting right action has that vector cyclic, so the vector is separating for the left bicommutant and the trace is faithful.",
+      "definitions": "The involution is additive, reverses products, squares to the identity and conjugates complex scalars. The trace is complex linear, cyclic, normalized, and real nonnegative on adjoint squares.",
+      "dependencies": "Cyclicity of the trace makes taking adjoints an antiunitary on the GNS space and thus bounds right multiplication. Separate weak operator continuity extends traciality from the represented algebra to its bicommutant.",
+      "hypotheses": "The matrix entries and their adjoints generate a unital complex algebra. Each generator and adjoint is bounded in trace GNS by the diagonal unitary identities, applied to an arbitrary vector from the algebra.",
+      "nonvacuity": "Trace normalization gives the cyclic vector norm one, which preserves the scalar unit and the trace value on every represented product.",
+      "quantifiers": "One auxiliary complex algebra, one involution, one trace and one matrix of entries are chosen together. The involution and trace axioms apply to all elements of that same algebra.",
+      "scope_and_credit": "Equation Two and Appendix A, subsection One give the authors’ factorization domain. The algebraic encoding retains the full tracial von Neumann witness range by the generated representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each diagonal sum is one and each off-diagonal sum is zero. The two orders of multiplication are both required for the arbitrary auxiliary algebra.",
+      "clause": "unitary-witness",
+      "conclusion": "Together the two equations give a unitary in the matrix algebra over the represented auxiliary von Neumann algebra.",
+      "definitions": "The first entry sum is the adjoint matrix times the matrix. The second entry sum is the matrix times its adjoint. Entry values on their right sides are those of the identity.",
+      "dependencies": "Matrix multiplication and conjugate transposition give both entry identities. The unital star representation carries the identities into the von Neumann algebra.",
+      "hypotheses": "The identities use the auxiliary involution and products in their displayed order. The auxiliary algebra may be noncommutative.",
+      "nonvacuity": "A diagonal equation sums adjoint squares to the nonzero unit. Each such equation also bounds its summands in the GNS representation.",
+      "quantifiers": "The sixteen entries describe one matrix in the same auxiliary algebra. Both identities hold for every ordered pair of row and column indices.",
+      "scope_and_credit": "The authors require the full implementing matrix to be unitary in Equation Two. Individual Kraus coefficient unitarity is a condition for the restricted setting in Remark Four dot Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar normalization applies to every output entry, including the diagonal and all off-diagonal entries. The critical value lies strictly between the endpoint parameters.",
+      "clause": "channel-normalization",
+      "conclusion": "Lean uses nine twenty-eighths times the finite coefficient sum on each matrix unit. The separate trace equation gives value one on the auxiliary identity.",
+      "definitions": "Equation Twelve divides the Kraus sum by dimension minus one plus the square of the parameter. This denominator is twenty-eight ninths at the selected parameters.",
+      "dependencies": "Equation Twelve gives the normalization and the cyclic reflection matrices give the adjoint products. The matrix-unit expansion uses their actual entries.",
+      "hypotheses": "The four Kraus matrices used in the sum are the real symmetric matrices defined by the preceding cases. Their adjoints agree with the matrices.",
+      "nonvacuity": "The denominator is strictly positive. The sums of the adjoint products in both orders equal this denominator times the identity, yielding a unital trace-preserving channel.",
+      "quantifiers": "The Kraus sum runs over all four matrices and is evaluated on an arbitrary input. Trace normalization applies to the unit of the chosen auxiliary algebra.",
+      "scope_and_credit": "This is the authors’ channel normalization specialized to the case named in the last paragraph of Section Four, subsection Six, part Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix units form a complex basis and include all diagonal and off-diagonal positions. There is no restriction to states, self-adjoint inputs, or finite-dimensional auxiliary algebras.",
+      "clause": "exact-factorization",
+      "conclusion": "The Lean equality gives exactly the two sides of Equation Two on every matrix unit. Complex linearity extends the equality to all inputs, and evaluation on matrix units gives the converse.",
+      "definitions": "On the input matrix unit, the output entry of the partial trace is the trace of the adjoint of the unitary entry at the first input row and first output column times the entry at the second input row and second output column.",
+      "dependencies": "The expansion uses matrix multiplication, the matrix-unit basis, the entrywise partial trace, and the real symmetric Kraus matrices from the frozen assumptions.",
+      "hypotheses": "All tests use the same unitary and normalized trace. The Kraus entries are real symmetric, which places the first factor at the first output row and first input column.",
+      "nonvacuity": "The sixteen input matrix units and sixteen output positions supply two hundred fifty-six equality tests on a single witness. These tests encode the entire linear map.",
+      "quantifiers": "After the auxiliary algebra, trace and unitary have been chosen, the identity must hold for every input matrix. Lean quantifies over both input matrix-unit indices and both output indices.",
+      "scope_and_credit": "Haagerup, Musat, and Ruskai explicitly leave this existence question unresolved on page thirty-four. Their partial criteria and the separate qutrit decomposition have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fd68e1e2dba9a06b0cf99066c25fa7f9ef99e48001ab13999b072afd608bb24",
+  "repository": "lean4human/L4H-20261211-203853-0BE9-FourDimensionalCriticalUniformReflectionChannelFactorizability",
+  "reviewer_operation": "site-review-ZForfSI-24g33KZ50fRovh-DBwdeyvlGY4Wbqb4j6j4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the Lean target cover the complete four-dimensional critical question in the closing paragraph of Section Four, subsection Six, part Two. The five clauses account for the cyclic reflection, the auxiliary algebra and trace, the two unitary identities, the channel and trace normalizations, and the equality for every input matrix. The tracial representation preserves the general auxiliary domain, including non-matrix witnesses, so the positive existential proposition has the same scope as the source question.",
+  "source_digest": "aeb2ed95822b46b5ee0a7a2d2456a7d171ef3f98767f213d00d567bbff7f3c70",
+  "target_id": "proposition"
+}
