@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $d=4$ and $t=-1/(d-1)=-1/3$. For $k\\in\\{1,2,3,4\\}$ let $A_k\\in M_4(\\mathbb C)$ act by $t$ on the $k$-th standard coordinate and by reflection about the uniform unit vector on the other three coordinates. Explicitly, for $i,j\\in\\{1,2,3,4\\}$,\n$$\n(A_k)_{ij}=\\begin{cases}\n-1/3 & i=j,\\\\\n0 & i\\ne j,\\ k\\in\\{i,j\\},\\\\\n2/3 & i\\ne j,\\ i\\ne k,\\ j\\ne k.\n\\end{cases}\n$$",
+      "id": "critical-reflection",
+      "lean_fragment": "  let krausEntry : Fin 4 → Fin 4 → Fin 4 → ℂ := fun k i j =>\n    if i = j then -(1 : ℂ) / 3\n    else if i = k ∨ j = k then 0\n    else 2 / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the channel $\\Phi$ defined below factorizable? More precisely, does there exist a von Neumann algebra $\\mathcal N$ with a faithful tracial state $\\tau$ and a unitary $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$ such that for every $X\\in M_4(\\mathbb C)$,\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$\nThe auxiliary algebra may be any von Neumann algebra with such a trace, including an infinite-dimensional one.",
+      "id": "auxiliary-trace",
+      "lean_fragment": "  ∃ (N : Type) (ringN : Ring N),\n    letI : Ring N := ringN\n    ∃ (algebraN : Algebra ℂ N) (adjoint : N → N) (tau : N → ℂ)\n      (entry : Fin 4 → Fin 4 → N),\n      letI : Algebra ℂ N := algebraN\n      (∀ x, adjoint (adjoint x) = x) ∧\n      (∀ x y, adjoint (x + y) = adjoint x + adjoint y) ∧\n      (∀ x y, adjoint (x * y) = adjoint y * adjoint x) ∧\n      (∀ z : ℂ, adjoint (algebraMap ℂ N z) = algebraMap ℂ N (star z)) ∧\n      tau 1 = 1 ∧\n      (∀ x y, tau (x + y) = tau x + tau y) ∧\n      (∀ (z : ℂ) (x : N), tau (algebraMap ℂ N z * x) = z * tau x) ∧\n      (∀ x, tau (adjoint x) = star (tau x)) ∧\n      (∀ x y, tau (x * y) = tau (y * x)) ∧\n      (∀ x, 0 ≤ (tau (adjoint x * x)).re ∧ (tau (adjoint x * x)).im = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the channel $\\Phi$ defined below factorizable? More precisely, does there exist a von Neumann algebra $\\mathcal N$ with a faithful tracial state $\\tau$ and a unitary $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$ such that for every $X\\in M_4(\\mathbb C)$,\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$",
+      "id": "unitary-witness",
+      "lean_fragment": "      (∀ i j, Finset.univ.sum (fun k : Fin 4 => adjoint (entry k i) * entry k j) =\n        (if i = j then 1 else 0)) ∧\n      (∀ i j, Finset.univ.sum (fun k : Fin 4 => entry i k * adjoint (entry j k)) =\n        (if i = j then 1 else 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The channel and the trace normalization are\n$$\n\\Phi(X)=\\frac{1}{3+t^2}\\sum_{k=1}^4 A_k^* X A_k\n       =\\frac{9}{28}\\sum_{k=1}^4 A_k^* X A_k,\\qquad\n\\tau(I_{\\mathcal N})=1.\n$$",
+      "id": "channel-normalization",
+      "lean_fragment": "      tau 1 = 1 ∧\n      (∀ x y, tau (x + y) = tau x + tau y) ∧\n      (∀ (z : ℂ) (x : N), tau (algebraMap ℂ N z * x) = z * tau x) ∧\n      (∀ x, tau (adjoint x) = star (tau x)) ∧\n      (∀ x y, tau (x * y) = tau (y * x)) ∧\n      (∀ x, 0 ≤ (tau (adjoint x * x)).re ∧ (tau (adjoint x * x)).im = 0) ∧\n      (∀ i j, Finset.univ.sum (fun k : Fin 4 => adjoint (entry k i) * entry k j) =\n        (if i = j then 1 else 0)) ∧\n      (∀ i j, Finset.univ.sum (fun k : Fin 4 => entry i k * adjoint (entry j k)) =\n        (if i = j then 1 else 0)) ∧\n      ∀ p q i j, tau (adjoint (entry p i) * entry q j) =\n        (9 / 28 : ℂ) * Finset.univ.sum (fun k : Fin 4 => krausEntry k i p * krausEntry k q j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the channel $\\Phi$ defined below factorizable? More precisely, does there exist a von Neumann algebra $\\mathcal N$ with a faithful tracial state $\\tau$ and a unitary $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$ such that for every $X\\in M_4(\\mathbb C)$,\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$\nThe auxiliary algebra may be any von Neumann algebra with such a trace, including an infinite-dimensional one.",
+      "id": "exact-factorization",
+      "lean_fragment": "      ∀ p q i j, tau (adjoint (entry p i) * entry q j) =\n        (9 / 28 : ℂ) * Finset.univ.sum (fun k : Fin 4 => krausEntry k i p * krausEntry k q j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f1fda423dec73461133a5b57d77084bcd7c4315",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes the fixed four-dimensional channel using entries of its reflection matrices. It expresses the exact factorization by two unitary identities and the partial-trace identity on every matrix unit.",
+      "credit": "Uffe Haagerup, Magdalena Musat, and Mary Beth Ruskai posed this four-dimensional question in their paper on extreme points and factorizability. They derived partial criteria and explicitly left the general case open.",
+      "motivation": "At the critical parameter, the uniform reflection channel is factorizable in dimension three. The four-dimensional case asks whether the channel likewise admits an exact realization by unitary conjugation and a tracial auxiliary algebra.",
+      "statement": "Is the channel $\\Phi$ defined below factorizable? More precisely, does there exist a von Neumann algebra $\\mathcal N$ with a faithful tracial state $\\tau$ and a unitary $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$ such that for every $X\\in M_4(\\mathbb C)$,\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$\nThe auxiliary algebra may be any von Neumann algebra with such a trace, including an infinite-dimensional one.",
+      "title": "Is the four-dimensional critical uniform reflection channel factorizable?"
+    },
+    "zh": {
+      "contribution": "Lean 陈述用反射矩阵的条目刻画固定的四维信道，并用两个酉性恒等式和在每个矩阵单位上成立的部分迹恒等式表述精确因子化。",
+      "credit": "乌费·哈格鲁普、马格达莱娜·穆萨特和玛丽·贝丝·鲁斯凯在合著论文中提出了这个四维问题。他们得到了部分判据，并明确指出一般情形尚未解决。",
+      "motivation": "三维均匀反射信道在临界参数处具有精确因子化。四维问题询问此处的信道能否通过酉共轭和带迹辅助代数实现精确因子化。",
+      "statement": "下文定义的信道 $\\Phi$ 是否可因子化？具体而言，是否存在带忠实迹态 $\\tau$ 的 von Neumann 代数 $\\mathcal N$，以及酉元 $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$，使得对每个 $X\\in M_4(\\mathbb C)$ 都有\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$\n辅助代数的取值范围包括任意带这种迹的 von Neumann 代数，其中也包括无限维代数。",
+      "title": "四维临界均匀反射信道是否可因子化？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-203853-0BE9-FourDimensionalCriticalUniformReflectionChannelFactorizability",
+  "review_scope": {
+    "boundary_cases": "The Kraus definition covers diagonal entries, off-diagonal entries meeting the isolated coordinate, and off-diagonal entries in the reflection block. The auxiliary algebra may be a matrix algebra or an infinite-dimensional tracial von Neumann algebra.",
+    "correspondence": {
+      "conclusion": "One auxiliary algebra, trace and unitary must realize the fixed channel by conjugation followed by partial trace, for every complex four-by-four matrix. Lean tests this identity on all matrix units and all output entries.",
+      "correspondence": "A von Neumann witness restricts to the unital star algebra generated by the unitary entries. In the other direction, trace GNS gives bounded left and right multiplication by the generators and their adjoints. The bicommutant has a faithful normal tracial vector state and retains the witnessed equations.",
+      "definitions": "The reflection in Equation Fifteen fixes the uniform unit vector and acts by minus the identity on its orthogonal complement. Equation Sixteen places the parameter in the isolated coordinate and cyclically moves that coordinate. Equation Twelve supplies the channel normalization.",
+      "hypotheses": "The dimension is four and the parameter is minus one third. The auxiliary algebra is complex and unital, with a normalized positive trace. The Lean witness represents such a trace algebraically, and its generated representation admits a faithful normal tracial state.",
+      "reviewer": "site-review-ZForfSI-24g33KZ50fRovh-DBwdeyvlGY4Wbqb4j6j4",
+      "scope": "The target is the positive existential proposition for the single channel and permits auxiliary von Neumann algebras of arbitrary dimension. The authors place the matrix witness restrictions, the three-dimensional result and the self-composition result in their respective settings.",
+      "source_statement": "The last paragraph of Section Four, subsection Six, part Two of the fourth arXiv version explicitly leaves the four-dimensional critical uniform-reflection channel open. Equation Two and Appendix A, subsection One specify exact factorization."
+    },
+    "dependencies": "The mathematical correspondence uses the source channel and factorization definitions, the matrix-unit basis, and the tracial GNS construction. The fixed Lean text imports Mathlib and states the raw algebraic equations.",
+    "domains": "The index type represents the four standard coordinates, the input space consists of all complex four-by-four matrices, and the trace and unitary are existentially quantified over complex auxiliary algebras. The generated algebra gives a witness in the type universe used by the target.",
+    "nonvacuity": "Normalization of the Kraus sum gives a unital trace-preserving channel at the specified parameter. A normalized trace forces a nonzero unit, and every equality in the matrix-unit test is required for the same unitary witness.",
+    "preparer": "site-publication-2f1fda423dec73461133a5b57d77084bcd7c4315",
+    "reviewer": "site-review-ZForfSI-24g33KZ50fRovh-DBwdeyvlGY4Wbqb4j6j4",
+    "source_sha256": "aeb2ed95822b46b5ee0a7a2d2456a7d171ef3f98767f213d00d567bbff7f3c70",
+    "target_digest": "9a782edaa7bceabe457a499665515cce76c86bd878432d9d095a61f34533ac96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Uffe Haagerup",
+      "Magdalena Musat",
+      "Mary Beth Ruskai"
+    ],
+    "locator": "Section Four, subsection Six, part Two, especially the closing paragraph on arXiv page thirty-four.",
+    "path": "README.md",
+    "prior_credit": "Haagerup, Musat, and Ruskai posed the four-dimensional question and established partial criteria in the cited paper. They record the remaining cases in the closing paragraph of the same subsection.",
+    "revision": "2f1fda423dec73461133a5b57d77084bcd7c4315",
+    "sha256": "aeb2ed95822b46b5ee0a7a2d2456a7d171ef3f98767f213d00d567bbff7f3c70"
+  },
+  "source_digest": "aeb2ed95822b46b5ee0a7a2d2456a7d171ef3f98767f213d00d567bbff7f3c70",
+  "sources": {
+    "README.md": {
+      "sha256": "aeb2ed95822b46b5ee0a7a2d2456a7d171ef3f98767f213d00d567bbff7f3c70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let krausEntry : Fin 4 → Fin 4 → Fin 4 → ℂ := fun k i j =>\n    if i = j then -(1 : ℂ) / 3\n    else if i = k ∨ j = k then 0\n    else 2 / 3\n  ∃ (N : Type) (ringN : Ring N),\n    letI : Ring N := ringN\n    ∃ (algebraN : Algebra ℂ N) (adjoint : N → N) (tau : N → ℂ)\n      (entry : Fin 4 → Fin 4 → N),\n      letI : Algebra ℂ N := algebraN\n      (∀ x, adjoint (adjoint x) = x) ∧\n      (∀ x y, adjoint (x + y) = adjoint x + adjoint y) ∧\n      (∀ x y, adjoint (x * y) = adjoint y * adjoint x) ∧\n      (∀ z : ℂ, adjoint (algebraMap ℂ N z) = algebraMap ℂ N (star z)) ∧\n      tau 1 = 1 ∧\n      (∀ x y, tau (x + y) = tau x + tau y) ∧\n      (∀ (z : ℂ) (x : N), tau (algebraMap ℂ N z * x) = z * tau x) ∧\n      (∀ x, tau (adjoint x) = star (tau x)) ∧\n      (∀ x y, tau (x * y) = tau (y * x)) ∧\n      (∀ x, 0 ≤ (tau (adjoint x * x)).re ∧ (tau (adjoint x * x)).im = 0) ∧\n      (∀ i j, Finset.univ.sum (fun k : Fin 4 => adjoint (entry k i) * entry k j) =\n        (if i = j then 1 else 0)) ∧\n      (∀ i j, Finset.univ.sum (fun k : Fin 4 => entry i k * adjoint (entry j k)) =\n        (if i = j then 1 else 0)) ∧\n      ∀ p q i j, tau (adjoint (entry p i) * entry q j) =\n        (9 / 28 : ℂ) * Finset.univ.sum (fun k : Fin 4 => krausEntry k i p * krausEntry k q j)\n",
+    "state": "preparing",
+    "target_digest": "9a782edaa7bceabe457a499665515cce76c86bd878432d9d095a61f34533ac96"
+  },
+  "target_id": "proposition"
+}
