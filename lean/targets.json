@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-203853-0BE9-FourDimensionalCriticalUniformReflectionChannelFactorizability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the channel $\\Phi$ defined below factorizable? More precisely, does there exist a von Neumann algebra $\\mathcal N$ with a faithful tracial state $\\tau$ and a unitary $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$ such that for every $X\\in M_4(\\mathbb C)$,\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$\nThe auxiliary algebra may be any von Neumann algebra with such a trace, including an infinite-dimensional one.",
+          "title": "Is the four-dimensional critical uniform reflection channel factorizable?",
+          "value": "Settling this question would determine whether the critical four-dimensional uniform reflection channel can be realized by a unitary and a tracial auxiliary algebra."
+        },
+        "zh": {
+          "statement": "下文定义的信道 $\\Phi$ 是否可因子化？具体而言，是否存在带忠实迹态 $\\tau$ 的 von Neumann 代数 $\\mathcal N$，以及酉元 $U\\in M_4(\\mathbb C)\\otimes\\mathcal N$，使得对每个 $X\\in M_4(\\mathbb C)$ 都有\n$$\n\\Phi(X)=(\\operatorname{id}\\otimes\\tau)\\bigl(U^*(X\\otimes I_{\\mathcal N})U\\bigr)?\n$$\n辅助代数的取值范围包括任意带这种迹的 von Neumann 代数，其中也包括无限维代数。",
+          "title": "四维临界均匀反射信道是否可因子化？",
+          "value": "解决此问可确定四维临界均匀反射信道能否通过酉共轭和带迹辅助代数实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Uffe Haagerup",
+          "Magdalena Musat",
+          "Mary Beth Ruskai"
+        ],
+        "locator": "Section Four, subsection Six, part Two, especially the closing paragraph on arXiv page thirty-four.",
+        "path": "README.md",
+        "prior_credit": "Haagerup, Musat, and Ruskai posed the four-dimensional question and established partial criteria in the cited paper. They record the remaining cases in the closing paragraph of the same subsection.",
+        "revision": "2f1fda423dec73461133a5b57d77084bcd7c4315",
+        "sha256": "aeb2ed95822b46b5ee0a7a2d2456a7d171ef3f98767f213d00d567bbff7f3c70"
+      },
+      "state": "preparing",
+      "target_digest": "9a782edaa7bceabe457a499665515cce76c86bd878432d9d095a61f34533ac96"
+    }
+  }
 }
